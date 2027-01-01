@@ -1,0 +1,12 @@
+[Unit]
+Description=Forward mailbox messages to destination
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/mail-forwarder/credentials
+ExecStart=/usr/bin/python3 %h/.local/lib/mail-forwarder/forward.py
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target
